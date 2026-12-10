@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html{height:100%;background:#888}body{margin:0;width:1280px;height:800px;overflow:hidden;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f4f2ee;display:flex;align-items:center;gap:64px;padding:0 80px;box-sizing:border-box}
+  .pitch{flex:0 0 420px}
+  .pitch h1{font-size:72px;margin:0 0 20px;color:#1d1d1d;display:flex;align-items:center;gap:20px}.pitch h1 img{width:80px;height:80px}
+  .pitch p{font-size:28px;line-height:1.4;color:#444;margin:0}
+  .card{flex:1;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:32px 32px 6px}
+  .who{display:flex;gap:12px;align-items:center}
+  .ava{width:68px;height:68px;border-radius:50%;background:#c9ced6}
+  .name{font-weight:600;font-size:22px;color:#1d1d1d}
+  .sub{font-size:17px;color:#666}
+  .text{font-size:22px;line-height:1.5;color:#1d1d1d;margin:20px 0}
+  .stats{display:flex;justify-content:space-between;font-size:17px;color:#666;padding:8px 0;border-bottom:1px solid #e8e8e8}
+  .row{display:flex;gap:4px}
+  .b{display:flex;align-items:center;gap:8px;min-height:64px;padding:0 14px;color:rgba(0,0,0,.65);font-size:20px;font-weight:600}
+  .b svg{width:28px;height:28px;fill:currentColor}
+  .nope{color:#b24020;background:#fbeee9;border-radius:8px}
+  .flip{transform:scaleY(-1)}
+</style></head>
+<body>
+  <div class="pitch">
+    <h1><img src="../extension/icons/icon128.png" alt="">Nope</h1>
+    <p>A dislike button under posts, with a counter everyone who has the extension shares.</p>
+  </div>
+  <div class="card">
+    <div class="who"><div class="ava"></div><div><div class="name">Alex Example</div><div class="sub">Visionary Thought Leader · 1h</div></div></div>
+    <div class="text">I'm humbled and honoured to announce that I'm thrilled to share that I'm excited to be humbled. Agree?</div>
+    <div class="stats"><span>128 reactions</span><span>14 comments · 3 reposts</span></div>
+    <div class="row">
+      <div class="b"><svg class="flip" viewBox="0 0 24 24"><path d="M10.89 18.28l.57-2.89c.12-.59-.04-1.2-.42-1.66-.38-.46-.94-.73-1.54-.73H4v-1.08L6.57 6h8.09c.18 0 .34.16.34.34v7.84l-4.11 4.1M10 22l6.41-6.41c.38-.38.59-.89.59-1.42V6.34C17 5.05 15.95 4 14.66 4h-8.1c-.71 0-1.36.37-1.72.97l-2.67 6.15c-.11.25-.17.52-.17.8V13c0 1.1.9 2 2 2h5.5l-.92 4.65c-.05.22-.02.46.08.66.23.45.52.86.88 1.22L10 22zm10-7h2V4h-2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1z"/></svg>128</div>
+      <div class="b"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>14</div>
+      <div class="b"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>3</div>
+      <div class="b nope"><svg viewBox="0 0 24 24"><path d="M10.89 18.28l.57-2.89c.12-.59-.04-1.2-.42-1.66-.38-.46-.94-.73-1.54-.73H4v-1.08L6.57 6h8.09c.18 0 .34.16.34.34v7.84l-4.11 4.1M10 22l6.41-6.41c.38-.38.59-.89.59-1.42V6.34C17 5.05 15.95 4 14.66 4h-8.1c-.71 0-1.36.37-1.72.97l-2.67 6.15c-.11.25-.17.52-.17.8V13c0 1.1.9 2 2 2h5.5l-.92 4.65c-.05.22-.02.46.08.66.23.45.52.86.88 1.22L10 22zm10-7h2V4h-2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1z"/></svg>342</div>
+      <div class="b"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+    </div>
+  </div>
+</body></html>
