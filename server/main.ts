@@ -22,7 +22,8 @@ await app.register(rateLimit, {
   },
 });
 
-const isPost = (s: unknown): s is string => typeof s === 'string' && /^urn:li:activity:\d{1,25}$/.test(s);
+// The post's content URN, the one in its /posts/… link (see extension/page.js).
+const isPost = (s: unknown): s is string => typeof s === 'string' && /^urn:li:(share|ugcPost):\d{1,25}$/.test(s);
 // The extension makes a random UUID on install and keeps it.
 const isInstall = (s: unknown): s is string => typeof s === 'string' && /^[0-9a-f-]{36}$/.test(s);
 const voter = (install: string) => createHash('sha256').update(install + salt).digest();

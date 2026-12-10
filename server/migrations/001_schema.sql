@@ -1,4 +1,4 @@
--- One row per dislike. post is the LinkedIn post URN (urn:li:activity:<id>);
+-- One row per dislike. post is the LinkedIn post URN (urn:li:share:<id> or urn:li:ugcPost:<id>);
 -- voter is sha256(install id + server salt), so nothing here points to a person.
 CREATE TABLE dislike (
   post       text NOT NULL,
