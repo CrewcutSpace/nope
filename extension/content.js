@@ -2,6 +2,9 @@
 // next to LinkedIn's own Comment / Repost buttons.
 const pending = new Set();
 let timer = null;
+let thumbIcon = null;
+const waitingSince = new WeakMap();
+const ICON_WAIT_MS = 2000;
 
 // The action row: React, Comment and Repost are buttons, Send is a link. Found by that
 // shape, not by labels, so any UI language works; the header row (… and ✕) has no link.
@@ -24,6 +27,23 @@ function addButton(card) {
   if (!row) return;
   const old = row.querySelector('.nope-btn');
   if (old?.dataset.post === post) return;
+
+  // The icon is LinkedIn's own grey thumbs-up from a Like button, turned upside
+  // down, so it has the same size, line and colour as the icons next to it.
+  // It is taken from any post: on a post you liked the Like icon is the blue one.
+  // LinkedIn draws the icons a moment after the row, so wait for one; on a page
+  // whose only post you liked there is none, and after a while this row's own
+  // Like icon does.
+  thumbIcon ||= document.querySelector('svg[id^="thumbs-up-outline"]')?.cloneNode(true);
+  let iconSource = thumbIcon;
+  if (!iconSource) {
+    if (!waitingSince.has(row)) {
+      waitingSince.set(row, Date.now());
+      setTimeout(scan, ICON_WAIT_MS + 100);
+    }
+    if (Date.now() - waitingSince.get(row) < ICON_WAIT_MS) return;
+    iconSource = row.querySelector('svg');
+  }
   old?.remove();
 
   const button = document.createElement('button');
@@ -32,7 +52,17 @@ function addButton(card) {
   button.dataset.post = post;
   button.title = 'Nope';
   button.setAttribute('aria-label', 'Nope');
-  button.innerHTML = '<span class="nope-icon">👎</span><span class="nope-count"></span>';
+  button.innerHTML = '<span class="nope-inner"><span class="nope-icon"></span><span class="nope-count"></span></span>';
+  if (iconSource) {
+    const icon = iconSource.cloneNode(true);
+    icon.removeAttribute('id');
+    button.querySelector('.nope-icon').append(icon);
+  } else {
+    button.querySelector('.nope-icon').textContent = '👎';
+  }
+  // The grey of the neighbouring Comment button, so a dark theme matches too.
+  const grey = row.querySelector(':scope > button > span');
+  if (grey) button.querySelector('.nope-inner').style.color = getComputedStyle(grey).color;
   button.addEventListener('click', async () => {
     const on = !button.classList.contains('nope-mine');
     const res = await chrome.runtime.sendMessage({ type: 'vote', post, on });

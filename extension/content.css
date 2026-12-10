@@ -1,18 +1,24 @@
-/* Looks like LinkedIn's own action buttons: same font and colour, no frame. */
+/* Laid out like LinkedIn's own action buttons (Like, Comment, Repost):
+   no frame, 44px tall, icon and number 4px apart, the same grey. */
 .nope-btn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 12px;
+  padding: 0;
   border: 0;
-  border-radius: 4px;
   background: none;
-  color: inherit;
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
 }
-.nope-btn:hover { background: rgba(0, 0, 0, .08); }
-.nope-icon { font-size: 18px; line-height: 1; filter: grayscale(1); }
-.nope-mine .nope-icon { filter: none; }
-.nope-mine { color: #b24020; }
+.nope-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: rgba(0, 0, 0, .75);
+}
+.nope-icon { display: flex; }
+.nope-icon svg { display: block; transform: scaleY(-1); }
+.nope-count { font-weight: 600; }
+.nope-count:empty { display: none; }
+.nope-mine .nope-inner { color: #b24020 !important; }
