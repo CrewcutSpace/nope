@@ -8,9 +8,19 @@ import { migrate, pool } from './db.js';
 const salt = process.env.NOPE_SALT;
 if (!salt) throw new Error('NOPE_SALT is not set');
 
-// Behind the ingress: the client address comes from X-Forwarded-For.
-const app = Fastify({ logger: true, trustProxy: true });
-await app.register(rateLimit, { max: 120, timeWindow: '1 minute' });
+const app = Fastify({ logger: true });
+// Limits count per install, not per IP: the k3s load balancer in front of the
+// ingress replaces the client address, so every request comes from the same IP.
+// The hook runs after the body is parsed, so the install ID is there to read.
+await app.register(rateLimit, {
+  max: 120,
+  timeWindow: '1 minute',
+  hook: 'preHandler',
+  keyGenerator: (req) => {
+    const install = (req.body as { install?: unknown } | undefined)?.install;
+    return isInstall(install) ? install : req.ip;
+  },
+});
 
 const isPost = (s: unknown): s is string => typeof s === 'string' && /^urn:li:activity:\d{1,25}$/.test(s);
 // The extension makes a random UUID on install and keeps it.
