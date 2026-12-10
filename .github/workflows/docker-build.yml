@@ -1,0 +1,51 @@
+name: Build and Push Docker Image
+
+# One image, ghcr.io/crewcutspace/nope. Argo CD Image Updater watches ghcr
+# and writes the new main-<sha> tag into the infrastructure repo
+# (argocd/apps/nope/kustomization.yaml).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository }}
+          # main-<sha> (read by Argo CD Image Updater) only on pushes;
+          # PRs build with a pr-<n> tag and push nothing.
+          tags: |
+            type=sha,prefix={{branch}}-,enable=${{ github.event_name == 'push' }}
+            type=ref,event=pr
+            type=ref,event=branch
+            latest
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

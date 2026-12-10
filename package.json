@@ -1,0 +1,24 @@
+{
+  "name": "nope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A shared dislike button under LinkedIn posts: browser extension and its server",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch server/main.ts",
+    "build": "tsc -p server",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

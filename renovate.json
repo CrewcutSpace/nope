@@ -1,0 +1,80 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Kyiv",
+  "schedule": [
+    "* 0-8 * * 1"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "labels": [
+    "dependencies"
+  ],
+  "reviewers": [
+    "CrewcutSpace"
+  ],
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Major updates wait for approval on the Dependency Dashboard",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Node base images: LTS lines only. 20 is past end of life",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "node"
+      ],
+      "allowedVersions": "/^(22|24)(\\.|-|$)/"
+    },
+    {
+      "description": "@types/node follows the Node runtime in the images (24 LTS); raise it together with the base image",
+      "matchPackageNames": [
+        "@types/node"
+      ],
+      "allowedVersions": "<25.0.0"
+    },
+    {
+      "description": "npm patch and minor updates in one weekly PR",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm non-major"
+    },
+    {
+      "description": "Automerge patch updates once the image build is green; merging to main deploys, so minor and major stay manual",
+      "matchUpdateTypes": [
+        "patch",
+        "digest",
+        "pin"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "The grouped npm non-major PR mixes minor and patch updates: keep it manual",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": false
+    }
+  ]
+}
