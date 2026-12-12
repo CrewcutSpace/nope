@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nope — dislike button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a dislike button with a shared counter under posts.",
   "homepage_url": "https://nope.crewcut.space",
   "icons": {

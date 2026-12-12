@@ -10,11 +10,15 @@
   const CARD = 'div[role="listitem"][componentkey^="update-card-focus"]';
   const CONTENT = /urn:li:(share|ugcPost):\d+/;
 
-  // The first content URN in the props of the React components above the card.
-  function contentIn(card, depth) {
+  // The first content URN in the props of the React components above the card,
+  // up to the element that holds other post cards too: from there on the props
+  // belong to the whole feed, with other posts in them.
+  function contentIn(card) {
     const key = Object.keys(card).find((k) => k.startsWith('__reactFiber'));
     let fiber = key && card[key];
-    for (let i = 0; fiber && i < depth; i++, fiber = fiber.return) {
+    for (let i = 0; fiber && i < 50; i++, fiber = fiber.return) {
+      const node = fiber.stateNode;
+      if (node instanceof Element && node.querySelectorAll(CARD).length > 1) break;
       const props = fiber.memoizedProps;
       if (!props || typeof props !== 'object') continue;
       for (const [name, value] of Object.entries(props)) {
@@ -33,14 +37,13 @@
   }
 
   function postOf(card) {
-    // In the feed the URN is a few levels up; higher up are the props of the
-    // whole feed, with other posts in them.
-    const near = contentIn(card, 15);
-    if (near || document.querySelectorAll(CARD).length !== 1) return near;
-    // A post's own page holds one card, and its URN may sit further up or only
-    // in the address (/posts/<author>_<slug>-ugcPost-<id>-<code>).
-    const fromUrl = location.pathname.match(/-(share|ugcPost)-(\d+)-/);
-    return fromUrl ? `urn:li:${fromUrl[1]}:${fromUrl[2]}` : contentIn(card, 40);
+    // A post's own page holds one card, and its URN may be in the address
+    // (/posts/<author>_<slug>-ugcPost-<id>-<code>).
+    if (document.querySelectorAll(CARD).length === 1) {
+      const fromUrl = location.pathname.match(/-(share|ugcPost)-(\d+)-/);
+      if (fromUrl) return `urn:li:${fromUrl[1]}:${fromUrl[2]}`;
+    }
+    return contentIn(card);
   }
 
   function scan() {
