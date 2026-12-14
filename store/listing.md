@@ -12,7 +12,7 @@ What goes into each field of the Developer Dashboard. The ZIP is built from
 
 - **Name** (from the manifest): Nope — dislike button
 - **Summary** (from the manifest): Adds a dislike button with a shared counter under posts.
-- **Category:** Social & Communication
+- **Category:** Social Networking
 - **Language:** English
 - **Icon:** `extension/icons/icon128.png`
 - **Screenshot:** `screenshot-1280x800.png`
